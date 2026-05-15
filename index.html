@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dorfstube Tristach</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Color Palette */
+            --color-bg: #FAFAFA;
+            --color-surface: #F3EFEA;
+            --color-text: #2C2A28;
+            --color-text-muted: #6B655E;
+            --color-accent: #6D4C3D;
+            --color-highlight: #727D71;
+            --color-footer-bg: #1c1a19;
+            --color-footer-text: #e0dedc;
+            
+            /* Typography */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --text-xs: clamp(0.75rem, 1.5vw, 0.875rem);
+            --text-sm: clamp(0.875rem, 1.8vw, 1rem);
+            --text-base: clamp(1rem, 2vw, 1.125rem);
+            --text-lg: clamp(1.125rem, 2.5vw, 1.375rem);
+            --text-xl: clamp(1.375rem, 3vw, 1.75rem);
+            --text-2xl: clamp(1.75rem, 4vw, 2.5rem);
+            --text-3xl: clamp(2.25rem, 5vw, 3.5rem);
+            --text-4xl: clamp(3rem, 7vw, 5rem);
+            
+            /* Spacing */
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            --space-24: 6rem;
+            --space-section: clamp(4rem, 10vw, 8rem);
+            
+            /* Z-Index */
+            --z-base: 0;
+            --z-raised: 10;
+            --z-dropdown: 100;
+            --z-sticky: 200;
+            --z-overlay: 500;
+            --z-modal: 1000;
+            --z-toast: 2000;
+            --z-max: 9000;
+        }
+
+        /* Reset & Base */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--color-text);
+        }
+
+        p {
+            margin-bottom: var(--space-4);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+        }
+
+        /* Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-accent);
+            color: #fff;
+            padding: 8px;
+            z-index: var(--z-max);
+            transition: top 0.2s;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+        :focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        /* Typography Utilities */
+        .text-muted { color: var(--color-text-muted); }
+        .text-center { text-align: center; }
+        .caps-label {
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45em;
+            padding: 1rem 2rem;
+            font-size: var(--text-sm);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background-color: var(--color-accent);
+            color: #fff;
+            border-radius: 2px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            position: relative;
+            z-index: var(--z-raised);
+        }
+        .btn:hover {
+            background-color: var(--color-text);
+        }
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-text);
+            border: 1px solid var(--color-text);
+        }
+        .btn-outline:hover {
+            background-color: var(--color-text);
+            color: #fff;
+        }
+
+        /* Icons */
+        [data-lucide] {
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+            line-height: 1;
+            pointer-events: none;
+            width: 1.2em;
+            height: 1.2em;
+        }
+        
+        .icon-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45em;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+
+        /* Header & Navigation */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1001; /* CRITICAL */
+            padding: var(--space-4) 0;
+            transition: background-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+        }
+        .site-header.scrolled {
+            background-color: rgba(250, 250, 250, 0.98);
+            padding: var(--space-3) 0;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        .logo {
+            font-family: var(--font-heading);
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: var(--color-text);
+            letter-spacing: -0.01em;
+            position: relative;
+            z-index: var(--z-raised);
+        }
+        .site-header:not(.scrolled) .logo {
+            color: #fff;
+        }
+        .site-header.menu-open .logo {
+            color: var(--color-text) !important;
+        }
+
+        /* Desktop Nav */
+        .desktop-nav {
+            display: none;
+        }
+        .desktop-nav ul {
+            display: flex;
+            gap: var(--space-8);
+        }
+        .desktop-nav a, .desktop-nav button {
+            font-size: var(--text-sm);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #fff;
+            transition: color 0.2s ease;
+        }
+        .site-header.scrolled .desktop-nav a,
+        .site-header.scrolled .desktop-nav button {
+            color: var(--color-text);
+        }
+        .desktop-nav a:hover, .desktop-nav button:hover {
+            color: var(--color-accent);
+        }
+
+        /* Mobile Nav Toggle */
+        .nav-toggle {
+            position: absolute;
+            right: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1002; /* CRITICAL */
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: #fff;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .site-header.scrolled .nav-toggle span {
+            background-color: var(--color-text);
+        }
+        .site-header.menu-open .nav-toggle span {
+            background-color: var(--color-text) !important;
+        }
+        .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* Mobile Overlay */
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000; /* CRITICAL */
+            background-color: var(--color-bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .mobile-nav ul {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-6);
+        }
+        .mobile-nav a, .mobile-nav button {
+            font-family: var(--font-heading);
+            font-size: var(--text-2xl);
+            color: var(--color-text);
+            padding: 1rem 0;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .mobile-nav button.accent {
+            color: var(--color-accent);
+        }
+
+        @media (min-width: 769px) {
+            .nav-toggle { display: none; pointer-events: none; }
+            .desktop-nav { display: block; }
+            .mobile-overlay { display: none !important; }
+        }
+
+        /* Sections */
+        section {
+            padding: var(--space-section) 0;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: var(--space-16);
+            padding-top: 100px;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(28,26,25,0.85) 100%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: #fff;
+            max-width: 800px;
+        }
+        .hero h1 {
+            color: #fff;
+            font-size: var(--text-4xl);
+            margin-bottom: var(--space-6);
+        }
+        .hero p {
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-8);
+            color: rgba(255,255,255,0.9);
+            max-width: 600px;
+        }
+
+        /* Intro & Hours */
+        .intro-section {
+            background-color: var(--color-bg);
+        }
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-12);
+            align-items: center;
+        }
+        .intro-text h2 {
+            font-size: var(--text-3xl);
+            margin-bottom: var(--space-6);
+        }
+        .intro-text p {
+            font-size: var(--text-lg);
+            color: var(--color-text-muted);
+        }
+        .hours-card {
+            background-color: var(--color-surface);
+            padding: var(--space-8) var(--space-6);
+            border-radius: 2px;
+            position: relative;
+        }
+        .hours-card::before {
+            content: '';
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            right: -1rem;
+            bottom: -1rem;
+            border: 1px solid var(--color-highlight);
+            z-index: -1;
+            opacity: 0.3;
+        }
+        .hours-card h3 {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-6);
+            color: var(--color-accent);
+        }
+        .hours-list {
+            margin-bottom: var(--space-6);
+        }
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(44, 42, 40, 0.1);
+            padding: var(--space-3) 0;
+            font-size: var(--text-base);
+        }
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+        .hours-note {
+            font-style: italic;
+            color: var(--color-text-muted);
+            font-size: var(--text-sm);
+            margin-top: var(--space-4);
+        }
+
+        @media (min-width: 768px) {
+            .intro-grid {
+                grid-template-columns: 5fr 4fr;
+                gap: var(--space-16);
+            }
+            .hours-card {
+                padding: var(--space-12) var(--space-10);
+            }
+        }
+
+        /* Restaurant Wide */
+        .restaurant-section {
+            padding-top: 0;
+        }
+        .restaurant-image {
+            width: 100%;
+            height: 60vh;
+            min-height: 400px;
+            margin-bottom: var(--space-12);
+        }
+        .restaurant-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .restaurant-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .restaurant-content h2 {
+            font-size: var(--text-3xl);
+            margin-bottom: var(--space-6);
+        }
+        .restaurant-content p {
+            font-size: var(--text-lg);
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-8);
+        }
+
+        /* Spaces Bento */
+        .spaces-section {
+            background-color: var(--color-surface);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-12);
+        }
+        .section-header h2 {
+            font-size: var(--text-3xl);
+            margin-bottom: var(--space-4);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-4);
+        }
+        .bento-item {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 2px;
+            display: flex;
+            align-items: flex-end;
+        }
+        .bento-item img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .bento-item:hover img {
+            transform: scale(1.03);
+        }
+        .bento-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(28,26,25,0.9) 0%, rgba(28,26,25,0) 60%);
+            pointer-events: none;
+        }
+        .bento-content {
+            position: relative;
+            z-index: 1;
+            padding: var(--space-6);
+            color: #fff;
+            width: 100%;
+        }
+        .bento-content h3 {
+            color: #fff;
+            font-size: var(--text-xl);
+            margin-bottom: var(--space-2);
+        }
+        .bento-content p {
+            font-size: var(--text-sm);
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(3, 1fr);
+                grid-template-rows: repeat(2, 320px);
+            }
+            .bento-item {
+                height: 100%;
+            }
+            .bento-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+            .bento-item:nth-child(1) .bento-content h3 {
+                font-size: var(--text-3xl);
+            }
+            .bento-item:nth-child(1) .bento-content p {
+                font-size: var(--text-base);
+                -webkit-line-clamp: 3;
+            }
+        }
+
+        /* Global CTA */
+        .cta-section {
+            text-align: center;
+            background-color: var(--color-bg);
+            padding: var(--space-24) 0;
+        }
+        .cta-section h2 {
+            font-size: var(--text-3xl);
+            margin-bottom: var(--space-8);
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--color-footer-bg);
+            color: var(--color-footer-text);
+            padding: clamp(4rem, 8vw, 7rem) 0 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-12);
+            margin-bottom: var(--space-12);
+        }
+        .footer-col h4 {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-6);
+        }
+        .footer-brand .logo {
+            color: #fff;
+            margin-bottom: var(--space-4);
+            display: inline-block;
+        }
+        .footer-brand p {
+            color: var(--color-text-muted);
+            max-width: 300px;
+        }
+        .footer-contact li {
+            margin-bottom: var(--space-4);
+            color: var(--color-footer-text);
+        }
+        .footer-contact .icon-text {
+            color: inherit;
+        }
+        .footer-contact [data-lucide] {
+            color: var(--color-text-muted);
+        }
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+        .footer-links button {
+            color: var(--color-footer-text);
+            text-align: left;
+            padding: 0;
+            font-size: var(--text-base);
+            transition: color 0.2s ease;
+            display: inline-block;
+            width: fit-content;
+        }
+        .footer-links button:hover {
+            color: var(--color-accent);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: var(--space-6);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+            font-size: var(--text-sm);
+            color: var(--color-text-muted);
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 2fr 1.5fr 1fr;
+            }
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: var(--z-modal);
+            background-color: rgba(28, 26, 25, 0.8);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            padding: var(--space-4);
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-card {
+            background-color: var(--color-bg);
+            width: 100%;
+            max-width: 480px;
+            padding: var(--space-8);
+            border-radius: 4px;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-card {
+            transform: translateY(0);
+        }
+        .modal-close {
+            position: absolute;
+            top: var(--space-4);
+            right: var(--space-4);
+            color: var(--color-text-muted);
+            padding: var(--space-2);
+            transition: color 0.2s ease;
+        }
+        .modal-close:hover {
+            color: var(--color-text);
+        }
+        .modal-card h3 {
+            font-size: var(--text-2xl);
+            margin-bottom: var(--space-4);
+            padding-right: var(--space-8);
+        }
+        .modal-card p {
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-6);
+        }
+        .modal-card a {
+            color: var(--color-accent);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* Cookie Banner */
+        .cookie-banner {
+            position: fixed;
+            bottom: var(--space-4);
+            left: var(--space-4);
+            right: var(--space-4);
+            max-width: 400px;
+            background-color: var(--color-surface);
+            padding: var(--space-6);
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: var(--z-toast);
+            transform: translateY(150%);
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            border: 1px solid rgba(44, 42, 40, 0.05);
+        }
+        .cookie-banner.active {
+            transform: translateY(0);
+        }
+        .cookie-banner p {
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-4);
+        }
+        .cookie-buttons {
+            display: flex;
+            gap: var(--space-3);
+        }
+        .cookie-buttons button {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            font-size: var(--text-sm);
+            font-weight: 500;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+        }
+        .btn-accept {
+            background-color: var(--color-text);
+            color: #fff;
+        }
+        .btn-accept:hover {
+            background-color: var(--color-accent);
+        }
+        .btn-decline {
+            background-color: transparent;
+            border: 1px solid var(--color-text-muted);
+            color: var(--color-text);
+        }
+        .btn-decline:hover {
+            border-color: var(--color-text);
+        }
+
+        @media (min-width: 640px) {
+            .cookie-banner {
+                right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- DEMO NOTICE BANNER - benedictjaros.com -->
+<style>
+#__demo_spacer{display:block;}
+#__demo_notice,#__demo_notice *{box-sizing:border-box;margin:0;padding:0;}
+#__demo_notice{
+  position:fixed;top:0;left:0;right:0;z-index:99999;
+  background:rgba(9,9,11,.97);
+  backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+}
+#__demo_inner{
+  max-width:1280px;margin:0 auto;
+  padding:0 44px 0 18px;min-height:38px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+#__demo_dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;background:#f5c842;box-shadow:0 0 7px rgba(245,200,66,.55);}
+#__demo_label{color:#f5c842;font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;flex-shrink:0;}
+#__demo_divider{color:rgba(255,255,255,.15);font-size:12px;flex-shrink:0;}
+#__demo_text{color:rgba(255,255,255,.45);font-size:11.5px;line-height:1.45;flex:1 1 160px;}
+#__demo_links{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+#__demo_links a{
+  color:rgba(255,255,255,.38);font-size:11px;text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  transition:color .15s,border-color .15s;white-space:nowrap;
+}
+#__demo_links a:hover{color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.4);}
+#__demo_link_sep{color:rgba(255,255,255,.15);font-size:10px;}
+#__demo_close{
+  position:absolute;right:0;top:0;bottom:0;width:40px;
+  background:none;border:none;cursor:pointer;
+  color:rgba(255,255,255,.28);font-size:16px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  transition:color .15s;
+}
+#__demo_close:hover{color:rgba(255,255,255,.7);}
+@media(max-width:560px){
+  #__demo_inner{padding:7px 44px 7px 14px;gap:6px;}
+  #__demo_text{font-size:11px;flex:1 1 100%;order:3;}
+  #__demo_dot,#__demo_label{order:1;}
+  #__demo_divider{order:2;}
+  #__demo_links{order:4;}
+}
+</style>
+<div id="__demo_spacer"></div>
+<div id="__demo_notice" role="banner" aria-label="Demo notice">
+  <div id="__demo_inner">
+    <span id="__demo_dot"></span>
+    <span id="__demo_label">Demo</span>
+    <span id="__demo_divider">/</span>
+    <span id="__demo_text">Unofficial remake &mdash; not the real website. All content &amp; trademarks belong to their owners.</span>
+    <div id="__demo_links">
+      <a href="https://benedictjaros.com/impressum" target="_blank" rel="noopener noreferrer">Impressum</a>
+      <span id="__demo_link_sep">&middot;</span>
+      <a href="https://benedictjaros.com/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+    </div>
+  </div>
+  <button id="__demo_close" aria-label="Close demo notice">&#x2715;</button>
+</div>
+<script>
+(function () {
+  var spacer = document.getElementById('__demo_spacer');
+  var b = document.getElementById('__demo_notice');
+  var x = document.getElementById('__demo_close');
+  if (!b || !spacer) return;
+  function sync() { spacer.style.height = b.offsetHeight + 'px'; }
+  function hide() {
+    b.style.display = 'none'; spacer.style.height = '0';
+    try { sessionStorage.setItem('__demo_closed', '1'); } catch (e) {}
+  }
+  try { if (sessionStorage.getItem('__demo_closed')) { b.style.display = 'none'; spacer.style.height = '0'; return; } } catch (e) {}
+  sync();
+  window.addEventListener('resize', function () { if (b.style.display !== 'none') sync(); });
+  if (x) x.addEventListener('click', hide);
+}());
+</script>
+
+
+    <a href="#main" class="skip-link">Zum Inhalt springen</a>
+
+    <header class="site-header" id="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">Dorfstube Tristach</a>
+            
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#restaurant">Restaurant</a></li>
+                    <li><a href="#raeumlichkeiten">Räumlichkeiten</a></li>
+                    <li><button class="btn-modal-trigger" data-modal="menu">Menü</button></li>
+                </ul>
+            </nav>
+
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-label="Menü öffnen">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-overlay" id="mobileOverlay">
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="#restaurant" class="mobile-link">Restaurant</a></li>
+                <li><a href="#raeumlichkeiten" class="mobile-link">Räumlichkeiten</a></li>
+                <li><button class="mobile-link btn-modal-trigger" data-modal="menu">Menü</button></li>
+                <li><button class="mobile-link accent btn-modal-trigger" data-modal="reservation">Reservieren</button></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main id="main">
+        
+        <section class="hero">
+            <div class="hero-bg">
+                <img src="https://dorfstube-tristach.at/wp-content/uploads/2024/04/240409_Dorfstube-Tristach_014.jpg" alt="Elegantes Tischgedeck in der Dorfstube" fetchpriority="high">
+            </div>
+            <div class="container">
+                <div class="hero-content reveal">
+                    <span class="caps-label" style="display:block; margin-bottom:1rem; opacity:0.8;">Dorfstube Tristach</span>
+                    <h1>Das Wirtshaus im Herzen von Tristach</h1>
+                    <p>Erleben Sie echte Tiroler Wirtshauskultur mit bodenständiger, schmackhafter Küche in einem Ambiente moderner alpiner Eleganz.</p>
+                    <button class="btn btn-modal-trigger" data-modal="reservation">
+                        Tisch reservieren <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="intro-section" id="intro">
+            <div class="container">
+                <div class="intro-grid">
+                    <div class="intro-text reveal">
+                        <h2>Grüß Gott bei uns in Tristach.</h2>
+                        <p>Direkt im Herzen von Tristach, neben der Kirche im Gemeindezentrum … findet man sie … die echte Tiroler Wirtshauskultur! Mit bodenständiger und schmackhafter Küche verwöhnen wir unsere Gäste in gemütlichen Stuben und auf unserer sonnigen Terrasse.</p>
+                        <p>Ob für ein entspanntes Abendessen zu zweit, ein geselliges Beisammensein mit Freunden oder eine besondere Feier – wir bieten den passenden Rahmen für unvergessliche Momente.</p>
+                    </div>
+                    <div class="hours-card reveal" style="--i:1">
+                        <h3>Öffnungszeiten</h3>
+                        <ul class="hours-list">
+                            <li>
+                                <span>Donnerstag – Samstag</span>
+                                <span>10:00 – 23:00</span>
+                            </li>
+                            <li>
+                                <span>Sonntag</span>
+                                <span>09:00 – 23:00</span>
+                            </li>
+                        </ul>
+                        <p class="hours-note">Durchgehend warme Küche von 11:30 – 20:30 Uhr!</p>
+                        <p class="hours-note" style="margin-top:0.5rem; color:var(--color-accent);">Ruhetage: Montag / Dienstag / Mittwoch</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="restaurant-section" id="restaurant">
+            <div class="restaurant-image reveal">
+                <img src="https://dorfstube-tristach.at/wp-content/uploads/2024/04/tristach_quer_S1I140005.jpg" alt="Historisches Gewölbe im Schankbereich" loading="lazy">
+            </div>
+            <div class="container">
+                <div class="restaurant-content reveal">
+                    <h2>Kulinarik & Tradition</h2>
+                    <p>Durch ein historisches Gewölbe betritt man den Schankbereich. Hier trifft traditionelles Handwerk auf zeitgemäße Zubereitung. Entdecken Sie unsere saisonal wechselnden Gerichte, die mit viel Liebe und regionalen Zutaten für Sie kreiert werden.</p>
+                    <button class="btn btn-outline btn-modal-trigger" data-modal="menu">
+                        Menükarte ansehen
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="spaces-section" id="raeumlichkeiten">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Unsere Räumlichkeiten</h2>
+                    <p class="text-muted">Für jeden Anlass der perfekte Platz.</p>
+                </div>
+                
+                <div class="bento-grid">
+                    <div class="bento-item reveal" style="--i:0">
+                        <img src="https://dorfstube-tristach.at/wp-content/uploads/2024/04/240409_Dorfstube-Tristach_039.jpg" alt="Gemütliches Stüberl" loading="lazy">
+                        <div class="bento-content">
+                            <h3>Das Stüberl</h3>
+                            <p>Im Alltag lädt unser Stüberl mit klassischen Tischen zum gemütlichen Verweilen ein. Ein Ort für gute Gespräche und exzellentes Essen.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bento-item reveal" style="--i:1">
+                        <img src="https://dorfstube-tristach.at/wp-content/uploads/2024/04/120406_Dorfstube_Tristach_01-400x284.jpg" alt="Festlich gedeckter Tisch" loading="lazy">
+                        <div class="bento-content">
+                            <h3>Feste & Feiern</h3>
+                            <p>Geburtstag, Taufe oder Firmenfeier – wir gestalten Ihr Event nach Ihren Wünschen.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bento-item reveal" style="--i:2">
+                        <img src="https://dorfstube-tristach.at/wp-content/uploads/2024/04/240409_Dorfstube-Tristach_057.jpg" alt="Detailaufnahme der Terrasse" loading="lazy">
+                        <div class="bento-content">
+                            <h3>Die Terrasse</h3>
+                            <p>Im Sommer nach einem Spaziergang die Seele baumeln lassen und erfrischende Getränke genießen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section reveal">
+            <div class="container">
+                <h2>Wir freuen uns auf Ihren Besuch</h2>
+                <button class="btn btn-modal-trigger" data-modal="reservation">
+                    Anfrage für Tischreservierung
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <span class="logo">Dorfstube Tristach</span>
+                    <p>Die echte Tiroler Wirtshauskultur im Herzen von Tristach. Modern, authentisch, genussvoll.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Kontakt</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="icon-text">
+                                <i data-lucide="map-pin"></i>
+                                <span>Dorfstraße 37, 9907 Tristach</span>
+                            </span>
+                        </li>
+                        <li>
+                            <a href="tel:+43485262268" class="icon-text">
+                                <i data-lucide="phone"></i>
+                                <span>+43 4852 62268</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:info@dorfstube-tristach.at" class="icon-text">
+                                <i data-lucide="mail"></i>
+                                <span>info@dorfstube-tristach.at</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Rechtliches</h4>
+                    <div class="footer-links">
+                        <button class="btn-modal-trigger" data-modal="legal">Impressum</button>
+                        <button class="btn-modal-trigger" data-modal="legal">Datenschutz</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 Dorfstube Tristach — All original content, images & trademarks are property of their respective owners. Website rebuilt by Benedict Jaros.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Placeholder Modal -->
+    <div class="modal-overlay" id="placeholderModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+        <div class="modal-card">
+            <button class="modal-close" aria-label="Schließen" data-close-modal>
+                <i data-lucide="x"></i>
+            </button>
+            <h3 id="modalHeading">Funktion</h3>
+            <p>This feature will be live once the website is launched and configured. Contact us in the meantime — we'd love to hear from you.</p>
+            <button class="btn btn-outline" data-close-modal style="width:100%; margin-top:1rem;">Schließen</button>
+        </div>
+    </div>
+
+    <!-- Legal Demo Modal -->
+    <div class="modal-overlay" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalHeading">
+        <div class="modal-card">
+            <button class="modal-close" aria-label="Schließen" data-close-modal>
+                <i data-lucide="x"></i>
+            </button>
+            <h3 id="legalHeading">Rechtliche Hinweise</h3>
+            <p>Diese Website ist ein Demo-Remake und wurde nicht von oder für das Unternehmen erstellt. Die Inhalte dienen ausschließlich Demonstrationszwecken. Für unsere eigenen rechtlichen Informationen:</p>
+            <div style="display:flex; flex-direction:column; gap:0.5rem;">
+                <a href="https://benedictjaros.com/impressum" target="_blank">Impressum</a>
+                <a href="https://benedictjaros.com/datenschutz" target="_blank">Datenschutz</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Banner -->
+    <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie Banner">
+        <p>Wir verwenden Cookies, um Ihre Erfahrung auf unserer Website zu verbessern und Zugriffe zu analysieren. Bitte wählen Sie, ob Sie zustimmen möchten.</p>
+        <div class="cookie-buttons">
+            <button class="btn-decline" id="btnCookieDecline">Ablehnen</button>
+            <button class="btn-accept" id="btnCookieAccept">Zustimmen</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Icons
+            lucide.createIcons();
+
+            // Header Scroll State
+            const header = document.getElementById('header');
+            const toggleHeaderState = () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+            window.addEventListener('scroll', toggleHeaderState, { passive: true });
+            toggleHeaderState();
+
+            // Mobile Navigation
+            const navToggle = document.getElementById('navToggle');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            let menuOpen = false;
+
+            const toggleMenu = () => {
+                menuOpen = !menuOpen;
+                navToggle.setAttribute('aria-expanded', menuOpen);
+                
+                if (menuOpen) {
+                    mobileOverlay.classList.add('active');
+                    header.classList.add('menu-open');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    mobileOverlay.classList.remove('active');
+                    header.classList.remove('menu-open');
+                    document.body.style.overflow = '';
+                }
+            };
+
+            navToggle.addEventListener('click', toggleMenu);
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (menuOpen) toggleMenu();
+                });
+            });
+
+            // Scroll Reveal
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealOptions = {
+                threshold: 0.12,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Modals
+            const placeholderModal = document.getElementById('placeholderModal');
+            const legalModal = document.getElementById('legalModal');
+            const modalHeading = document.getElementById('modalHeading');
+            const modalTriggers = document.querySelectorAll('.btn-modal-trigger');
+            const closeButtons = document.querySelectorAll('[data-close-modal]');
+
+            const openModal = (modal, title = '') => {
+                if (title && modal === placeholderModal) {
+                    modalHeading.textContent = title;
+                }
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeAllModals = () => {
+                placeholderModal.classList.remove('active');
+                legalModal.classList.remove('active');
+                if (!menuOpen) {
+                    document.body.style.overflow = '';
+                }
+            };
+
+            modalTriggers.forEach(trigger => {
+                trigger.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const type = trigger.getAttribute('data-modal');
+                    
+                    if (menuOpen) toggleMenu(); // Close mobile menu if open
+
+                    if (type === 'legal') {
+                        openModal(legalModal);
+                    } else if (type === 'menu') {
+                        openModal(placeholderModal, 'Menükarte');
+                    } else if (type === 'reservation') {
+                        openModal(placeholderModal, 'Tischreservierung');
+                    }
+                });
+            });
+
+            closeButtons.forEach(btn => {
+                btn.addEventListener('click', closeAllModals);
+            });
+
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) {
+                        closeAllModals();
+                    }
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeAllModals();
+                    if (menuOpen) toggleMenu();
+                }
+            });
+
+            // Cookie Banner
+            const cookieBanner = document.getElementById('cookieBanner');
+            const btnAccept = document.getElementById('btnCookieAccept');
+            const btnDecline = document.getElementById('btnCookieDecline');
+            
+            const checkCookieConsent = () => {
+                const consent = localStorage.getItem('cookie_consent');
+                if (!consent) {
+                    setTimeout(() => {
+                        cookieBanner.classList.add('active');
+                    }, 1000);
+                }
+            };
+
+            const handleConsent = (choice) => {
+                localStorage.setItem('cookie_consent', choice);
+                cookieBanner.classList.remove('active');
+            };
+
+            btnAccept.addEventListener('click', () => handleConsent('accepted'));
+            btnDecline.addEventListener('click', () => handleConsent('declined'));
+
+            checkCookieConsent();
+        });
+    </script>
+</body>
+</html>
